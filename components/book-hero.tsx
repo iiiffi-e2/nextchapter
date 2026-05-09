@@ -1,5 +1,6 @@
 import type { BookRow, RoundRow } from "@/lib/rounds";
-import { PhaseCountdown, phaseSubtitle } from "@/components/phase-countdown";
+import { PhaseCountdown } from "@/components/phase-countdown";
+import { phaseSubtitle } from "@/lib/phase-subtitle";
 import { StatusBadge } from "@/components/status-badge";
 
 export function BookHero({

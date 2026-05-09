@@ -53,7 +53,7 @@ export default async function ProfilePage() {
       title,
       status,
       created_at,
-      rounds (
+      rounds!submissions_round_id_fkey (
         chapter_number,
         status
       )
@@ -127,15 +127,30 @@ export default async function ProfilePage() {
                   : row.rounds;
                 const chapterNumber = roundInfo?.chapter_number;
 
+                const roundOpen =
+                  roundInfo?.status === "submission_open";
+
                 return (
                   <Card key={row.id} className="bg-card/40">
                     <CardHeader className="flex flex-row items-start justify-between gap-4">
-                      <div>
-                        <CardTitle className="text-xl">{row.title}</CardTitle>
-                        <CardDescription>
-                          Round {chapterNumber ?? "—"} ·{" "}
-                          {new Date(row.created_at).toLocaleString()}
-                        </CardDescription>
+                      <div className="min-w-0 flex-1 space-y-3">
+                        <div>
+                          <CardTitle className="text-xl">{row.title}</CardTitle>
+                          <CardDescription>
+                            Round {chapterNumber ?? "—"} ·{" "}
+                            {new Date(row.created_at).toLocaleString()}
+                          </CardDescription>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          <Button variant="outline" size="sm" className="w-fit" asChild>
+                            <Link href={`/profile/submissions/${row.id}`}>View</Link>
+                          </Button>
+                          {roundOpen ? (
+                            <Button variant="secondary" size="sm" className="w-fit" asChild>
+                              <Link href={`/profile/submissions/${row.id}?edit=1`}>Edit</Link>
+                            </Button>
+                          ) : null}
+                        </div>
                       </div>
                       <div className="flex flex-col items-end gap-2">
                         <Badge variant={row.status === "winner" ? "amber" : "secondary"}>

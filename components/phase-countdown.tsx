@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { RoundRow } from "@/lib/rounds";
-import type { RoundStatus } from "@/lib/constants";
 
 function pickTargetIso(round: RoundRow): string | null {
   if (round.status === "submission_open") {
@@ -65,10 +64,4 @@ export function PhaseCountdown({
       </span>
     </p>
   );
-}
-
-export function phaseSubtitle(status: RoundStatus) {
-  if (status === "submission_open") return "Writers are shaping the next beat.";
-  if (status === "voting_open") return "The Voting Arena is live.";
-  return "This round is closed — canon is set.";
 }

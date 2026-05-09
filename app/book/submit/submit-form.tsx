@@ -4,7 +4,12 @@ import Link from "next/link";
 import { useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { submitChapterAction, type SubmitChapterState } from "@/app/book/submit/actions";
+import {
+  submitChapterAction,
+  type SubmitChapterState,
+} from "@/app/book/submit/actions";
+import { EditSubmissionForm } from "@/app/book/submit/edit-submission-form";
+import { SubmissionSelfReadonly } from "@/components/submission-self-readonly";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -81,33 +86,26 @@ export function SubmitChapterForm({
   }
 
   if (existing) {
+    if (round.status === "submission_open") {
+      return (
+        <div className="rounded-2xl border border-border/70 bg-card/40 p-8 shadow-xl">
+          <EditSubmissionForm submission={existing} showSubmittedMeta />
+        </div>
+      );
+    }
+
     return (
       <div className="space-y-6 rounded-2xl border border-border/70 bg-card/40 p-8">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            Locked submission
+        <SubmissionSelfReadonly
+          title={existing.title}
+          content={existing.content}
+          author_note={existing.author_note}
+          created_at={existing.created_at}
+        >
+          <p className="text-sm text-canon-amber">
+            During voting this submission appears anonymously in the Voting Arena.
           </p>
-          <h2 className="font-display text-3xl tracking-tight">{existing.title}</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Submitted {new Date(existing.created_at).toLocaleString()}
-          </p>
-        </div>
-        <div className="rounded-xl border border-border/60 bg-background/40 p-6">
-          <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
-            {existing.content}
-          </p>
-        </div>
-        {existing.author_note ? (
-          <div>
-            <p className="text-xs uppercase tracking-widest text-muted-foreground">
-              Author note
-            </p>
-            <p className="mt-2 text-sm text-muted-foreground">{existing.author_note}</p>
-          </div>
-        ) : null}
-        <p className="text-sm text-canon-amber">
-          During voting this submission appears anonymously in the Voting Arena.
-        </p>
+        </SubmissionSelfReadonly>
       </div>
     );
   }
@@ -162,7 +160,7 @@ export function SubmitChapterForm({
 function WordHint() {
   return (
     <p className="text-xs text-muted-foreground">
-      Tip: draft elsewhere, then paste—Canon does not allow edits after submit.
+      You can revise your chapter from your profile—or here—until submissions close.
     </p>
   );
 }

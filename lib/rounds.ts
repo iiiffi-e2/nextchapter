@@ -141,6 +141,48 @@ export async function getUserSubmission(roundId: string, userId: string) {
   return data;
 }
 
+export type SubmissionDetailRow = {
+  id: string;
+  round_id: string;
+  user_id: string;
+  title: string;
+  content: string;
+  author_note: string | null;
+  status: string;
+  created_at: string;
+  rounds: Pick<RoundRow, "chapter_number" | "status"> | null;
+};
+
+/** Full submission plus round chapter/status when the viewer owns the row. */
+export async function getSubmissionDetailForViewer(
+  submissionId: string,
+  viewerUserId: string
+): Promise<SubmissionDetailRow | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("submissions")
+    .select(
+      `
+      id,
+      round_id,
+      user_id,
+      title,
+      content,
+      author_note,
+      status,
+      created_at,
+      rounds!submissions_round_id_fkey (
+        chapter_number,
+        status
+      )
+    `
+    )
+    .eq("id", submissionId)
+    .eq("user_id", viewerUserId)
+    .maybeSingle();
+  return data as SubmissionDetailRow | null;
+}
+
 export async function getUserVote(roundId: string, userId: string) {
   const supabase = await createClient();
   const { data } = await supabase
