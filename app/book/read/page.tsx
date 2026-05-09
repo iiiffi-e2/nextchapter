@@ -3,6 +3,7 @@ import { AppShell } from "@/components/app-shell";
 import { AuthGate } from "@/components/auth-gate";
 import { CanonChapterCard } from "@/components/canon-chapter-card";
 import { ReadingPane } from "@/components/reading-pane";
+import { SpeakChapterControls } from "@/components/speak-chapter-controls";
 import { Button } from "@/components/ui/button";
 import {
   getActiveBook,
@@ -107,9 +108,12 @@ export default async function ReadCanonPage() {
                         {ch.title}
                       </h2>
                     </div>
-                    <div className="text-sm text-muted-foreground">
-                      <p>{label ?? "Canon seed"}</p>
-                      <p>{published}</p>
+                    <div className="flex flex-col items-stretch gap-3 sm:items-end">
+                      <SpeakChapterControls title={ch.title} body={ch.content} />
+                      <div className="text-sm text-muted-foreground sm:text-right">
+                        <p>{label ?? "Canon seed"}</p>
+                        <p>{published}</p>
+                      </div>
                     </div>
                   </div>
                   <ReadingPane>

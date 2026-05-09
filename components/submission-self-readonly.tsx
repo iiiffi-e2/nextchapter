@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SpeakChapterControls } from "@/components/speak-chapter-controls";
 
 export function SubmissionSelfReadonly({
   title,
@@ -29,6 +30,9 @@ export function SubmissionSelfReadonly({
           </p>
         </div>
       ) : null}
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <SpeakChapterControls title={title} body={content} />
+      </div>
       <div className="rounded-xl border border-border/60 bg-background/40 p-6">
         <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
           {content}

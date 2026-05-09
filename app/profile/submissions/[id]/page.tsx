@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ReadingPane } from "@/components/reading-pane";
+import { SpeakChapterControls } from "@/components/speak-chapter-controls";
 import { getSubmissionDetailForViewer } from "@/lib/rounds";
 import { createClient } from "@/lib/supabase/server";
 
@@ -119,6 +120,7 @@ export default async function ProfileSubmissionDetailPage({
                   </h2>
                 </div>
                 <div className="flex flex-col gap-3 sm:items-end">
+                  <SpeakChapterControls title={row.title} body={row.content} />
                   <Badge variant={row.status === "winner" ? "amber" : "secondary"}>
                     {row.status === "winner" ? "Made canon" : row.status}
                   </Badge>
